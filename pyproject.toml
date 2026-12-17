@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "betterchromvar"
+version = "0.1.0"
+description = "Python port of betterChromVAR: fast, analytic chromVAR-style motif deviations for (sc)ATAC-seq."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "pandas>=1.5",
+    "anndata>=0.9",
+]
+
+[project.optional-dependencies]
+genome = ["pyfaidx"]       # only needed by add_gc_bias() with large FASTA files
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Homepage = "https://github.com/plger/betterchromvarpy"
+Repository = "https://github.com/plger/betterchromvarpy"
+Issues = "https://github.com/plger/betterchromvarpy/issues"
+"R package" = "https://github.com/plger/betterChromVAR"
